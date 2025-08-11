@@ -1,0 +1,117 @@
+/* Global Nav */
+
+.nav {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  font-family: "fourthFont";
+}
+
+/* Nav-title */
+
+.logo {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #1F1C2F;
+  color: #FFFFFF;
+  border-radius: 50%;
+}
+
+/* Nav-items */
+
+.navItem {
+  transition: all 0.3s;
+  border-radius: 15px;
+  margin: 5px 0;
+  font-family: 'fourthFont';
+}
+
+.navItem:hover {
+  background-color: rgba(0, 0, 0,0.2);
+}
+
+/* Nav Search */
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  background-color: #f5f7ff;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  transition: box-shadow 0.2s ease;
+}
+
+.wrapper:focus-within {
+  box-shadow: 0 0 0 2px #a3bffa;
+}
+
+.input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 1rem;
+  color: #333;
+}
+
+.input:focus {
+  color: #000;
+}
+
+.input::placeholder {
+  color: #999;
+  transition: color 0.2s ease;
+}
+
+.icon {
+  cursor: pointer;
+  color: #666;
+  padding-right: 10px;
+}
+
+/* Adding Notes button */
+
+.addingNotesBtn {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  padding: 5px 10px;
+  background-color: #1F1C2F;
+  color: #fff;
+  border-radius: 10px;
+  transition: all 0.3s;
+}
+
+.addingNotesBtn:hover {
+  background-color: #07060E;
+}
+
+.addingNotesBtn span {
+  margin-left: 5px;
+}
+
+.addingNotesBtn h2 {
+  font-size: 1rem;
+  font-family: "fourthFont";
+  font-weight: 300;
+  margin-top: 7px;
+  margin-left: 10px;
+}
+
+.Icon {
+  width: 50px;
+}
+
+
+.notes {
+  color: #000 !important;
+  font-family: 'secondFont';
+  transition: all 0.3s;
+}
+
+.logoutIcon {
+  width: 45px;
+}
+

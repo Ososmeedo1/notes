@@ -1,0 +1,31 @@
+.customLayout {
+  width: 90%;
+  margin: auto;
+  margin-top: 40px;
+}
+
+/* Media Query */
+
+
+@media screen and (max-width: 1300px) {
+  .sideNav {
+    width: 25% !important;
+    margin: auto;
+  }
+
+  .content {
+    width: 75%;
+  }
+}
+
+
+@media screen and (max-width: 775px) {
+  .sideNav {
+    width: 100% !important;
+    margin: auto;
+  }
+
+  .content {
+    width: 100%;
+  }
+}

@@ -1,0 +1,114 @@
+.backBtn {
+  border: 1px solid #1F1C2F;
+  border-radius: 15px;
+  padding: 10px 15px;
+  color: #1F1C2F;
+  transition: all 0.5s;
+  font-family: "fourthFont";
+}
+
+.backBtn:hover {
+  color: #fff;
+  background-color: #07060E;
+}
+
+.title {
+  font-family: "secondFont";
+}
+
+.input {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #212529;
+  background-color: #F3F6FD;
+  background-clip: padding-box;
+  border: 1px solid #ced4da;
+  border-radius: 0.375rem;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.input:focus {
+  color: #212529;
+  background-color: #fff;
+  border-width: 1px;
+  border-color: #000;
+  outline: 0;
+}
+
+input.input:focus::placeholder {
+  color: transparent;
+}
+
+.label {
+  font-family: "thirdFont";
+  font-size: 1.5rem;
+}
+
+.note {
+  border-bottom: solid 4px #87BAF5;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.note:hover {
+  background-color: rgba(135, 186, 245, 0.2);
+}
+
+
+.options {
+  position: absolute;
+  top: 20px;
+  right: 15px;
+  color: #6C757D;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.time {
+  color: #87BAF5;
+}
+
+.date {
+  position: absolute;
+  bottom: -5px;
+  right: 15px;
+}
+
+.date span {
+  color: #87BAF5;
+}
+
+.resetButton, .saveButton {
+  margin-top: 20px;
+  padding: 6px 12px;
+  width: 100px;
+  border-radius: 10px;
+  font-family: "fourthFont";
+  color: #07060E;
+  background-color: transparent;
+  transition: all 0.4s;
+}
+
+.resetButton {
+  border: 1px solid #07060E;
+}
+
+.saveButton {
+  border: none;
+  background-color: #1F1C2F;
+  color: #fff;
+}
+
+.resetButton:hover {
+  background-color: #07060E;
+  color: #fff;
+}
+
+.saveButton:hover {
+  background-color: #07060E;
+}
+

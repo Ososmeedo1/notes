@@ -1,0 +1,112 @@
+/* Global */
+
+
+
+body {
+  background-color: #EDF0F7;
+  overflow-x: hidden;
+}
+
+/* Colors */
+
+.blueNote {
+  border-bottom: 4px solid #87BAF5;
+  transition: all 0.3s;
+}
+
+.blueNote:hover {
+  background-color: rgba(135, 186, 245, 0.3);
+}
+
+.violetNote {
+  border-bottom: 4px solid #AA87F5;
+  transition: all 0.3s;
+}
+
+.violetNote:hover {
+  background-color:rgba(170, 135, 245, 0.3);
+}
+
+.orangeNote {
+  border-bottom: 4px solid #EE8549;
+  transition: all 0.3s;
+}
+
+.orangeNote:hover {
+  background-color: rgba(238, 133, 73, 0.3);
+}
+
+.pinkNote {
+  border-bottom: 4px solid #E871AB;
+  transition: all 0.3s;
+}
+
+.pinkNote:hover {
+  background-color: rgba(232, 113, 171, 0.3);
+}
+
+.blackNote {
+  border-bottom: 4px solid #1F1C2F;
+  transition: all 0.3s;
+}
+
+.blackNote:hover {
+  background-color: rgba(31, 28, 47, 0.3);
+}
+
+.greenNote {
+  border-bottom: 4px solid #8AC3A3;
+  transition: all 0.3s;
+}
+
+.greenNote:hover {
+  background-color: rgba(138, 195, 163, 0.3);
+}
+
+.blue {
+  color: #87BAF5;
+}
+
+.violet {
+  color: #AA87F5;
+}
+
+.orange {
+  color: #EE8549;
+}
+
+.pink {
+  color: #E871AB;
+}
+
+.black {
+  color: #1F1C2F;
+}
+
+.green {
+  color: #8AC3A3;
+}
+
+
+/* Colors */
+
+.loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.cursor {
+  cursor: pointer;
+}
+
+.fourthFont {
+  font-family: "fourthFont";
+}
