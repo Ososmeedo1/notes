@@ -12,24 +12,38 @@ import axios from 'axios';
 export default function Login() {
   const [loading, setLoading] = useState(false);
   const [apiError, setApiError] = useState(null);
-  const {setUserToken} = useContext(UserContext);
+  const { setUserToken } = useContext(UserContext);
+  const quickLoginCredentials = {
+    email: 'admin1@gmail.com',
+    password: 'Admin@123'
+  };
 
   const navigate = useNavigate();
 
   async function loginSubmit(values) {
     setLoading(true);
-    const { data } = await axios.post(`https://note-sigma-black.vercel.app/api/v1/users/signIn`, values)
-      .catch((error) => {
-        setLoading(false);
-        const { msg } = error.response.data;
-        setApiError();
-      })
-    if (data.msg == "done") {
-      localStorage.setItem('userToken', data.token);
-      setUserToken(data.token);
-      navigate('/')
+    setApiError(null);
+
+    try {
+      const { data } = await axios.post(`https://note-sigma-black.vercel.app/api/v1/users/signIn`, values);
+
+      if (data?.msg === "done") {
+        localStorage.setItem('userToken', data.token);
+        setUserToken(data.token);
+        navigate('/');
+      }
+    } catch (error) {
+      const errorMessage = error?.response?.data?.msg || "Login failed. Please try again.";
+      setApiError(errorMessage);
+    } finally {
+      setLoading(false);
     }
 
+  }
+
+  function quickLogin() {
+    formik.setValues(quickLoginCredentials);
+    loginSubmit(quickLoginCredentials);
   }
 
   const validationSchema = object({
@@ -77,13 +91,13 @@ export default function Login() {
         <form onSubmit={formik.handleSubmit}>
 
           <div className={`${style.name}`}>
-            <input type="email" id='email' name='email' className={`${style.input}`} placeholder='Email' onChange={formik.handleChange} onBlur={formik.handleBlur} />
+            <input type="email" id='email' name='email' value={formik.values.email} className={`${style.input}`} placeholder='Email' onChange={formik.handleChange} onBlur={formik.handleBlur} />
             {formik.errors.email && formik.touched.email ? <p className='text-danger py-2 text-start'>{formik.errors.email}</p> : null}
             <label className={`${style.label}`}>Email</label>
           </div>
 
           <div className={`${style.name}`}>
-            <input type="password" id='password' name='password' className={`${style.input} `} placeholder='Password' onChange={formik.handleChange} onBlur={formik.handleBlur} />
+            <input type="password" id='password' name='password' value={formik.values.password} className={`${style.input} `} placeholder='Password' onChange={formik.handleChange} onBlur={formik.handleBlur} />
             {formik.errors.password && formik.touched.password ? <p className='text-danger py-2 text-start'>{formik.errors.password}</p> : null}
             <label className={`${style.label}`}>Password</label>
           </div>
@@ -102,6 +116,12 @@ export default function Login() {
             /> :
               <button className={`${style.submitBtn} mt-3`} type='submit'>Submit</button>
             }
+          </div>
+
+          <div className="text-center mt-2">
+            <button className={`${style.submitBtn}`} type='button' disabled={loading} onClick={quickLogin}>
+              Quick Login (Admin)
+            </button>
           </div>
 
         </form>

@@ -3,7 +3,7 @@ import style from './Register.module.css'
 import noteIcon from './../../assets/animatedIcons/noteIcon.json'
 import Lottie from 'lottie-react'
 import { useFormik } from 'formik'
-import { Link, useNavigate} from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { number, object, string } from 'yup'
 import axios from 'axios'
 import { BarLoader } from 'react-spinners'
@@ -17,14 +17,19 @@ export default function Register() {
 
   async function registerSubmit(values) {
     setLoading(true);
-    const { data } = await axios.post(`https://note-sigma-black.vercel.app/api/v1/users/signUp`, values)
-      .catch((error) => {
-        setLoading(false);
-        const { msg } = error.response.data;
-        setApiError();
-      })
-    if (data.msg == "done") {
-      navigate('/login')
+    setApiError(null);
+
+    try {
+      const { data } = await axios.post(`https://note-sigma-black.vercel.app/api/v1/users/signUp`, values);
+
+      if (data?.msg === "done") {
+        navigate('/login');
+      }
+    } catch (error) {
+      const errorMessage = error?.response?.data?.msg || "Registration failed. Please try again.";
+      setApiError(errorMessage);
+    } finally {
+      setLoading(false);
     }
 
   }

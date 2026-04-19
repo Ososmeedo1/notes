@@ -17,7 +17,7 @@ export default function Notes() {
   const [noteColor, setNoteColor] = useState("blueNote");
   const [iconColor, setIconColor] = useState("blue");
 
-  
+
 
 
 
@@ -29,44 +29,50 @@ export default function Notes() {
   }
 
   async function getNotes() {
-    axios.get(`https://note-sigma-black.vercel.app/api/v1/notes`, {
-      headers: headersToken()
-    })
-      .catch((error) => {
-        if (error.response.data.msg) {
-          setAllNotes([]);
-          setLoading(false);
-        }
-      })
-      .then((response) => {
-        if (response.data.msg == "done") {
+    setLoading(true);
 
-          const finalNotes = response.data.notes.map(note => ({
-            ...note,
-            addTime: new Date(note.createdAt).toLocaleString('en-GB', {
-              timeZone: "Africa/Cairo",
-              year: 'numeric',
-              month: 'short',
-              day: '2-digit',
-              hour: "2-digit",
-              minute: "2-digit",
-              hour12: true
-            }),
-            updateTime: new Date(note.updatedAt).toLocaleString('en-GB', {
-              timeZone: "Africa/Cairo",
-              year: 'numeric',
-              month: 'short',
-              day: '2-digit',
-              hour: "2-digit",
-              minute: "2-digit",
-              hour12: true
-            })
-          }))
-          setAllNotes(finalNotes)
-          setLoading(false);
-        }
+    try {
+      const response = await axios.get(`https://note-sigma-black.vercel.app/api/v1/notes`, {
+        headers: headersToken()
+      });
 
-      })
+      if (response?.data?.msg === "done") {
+        const finalNotes = response.data.notes.map(note => ({
+          ...note,
+          addTime: new Date(note.createdAt).toLocaleString('en-GB', {
+            timeZone: "Africa/Cairo",
+            year: 'numeric',
+            month: 'short',
+            day: '2-digit',
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true
+          }),
+          updateTime: new Date(note.updatedAt).toLocaleString('en-GB', {
+            timeZone: "Africa/Cairo",
+            year: 'numeric',
+            month: 'short',
+            day: '2-digit',
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true
+          })
+        }));
+
+        setAllNotes(finalNotes);
+      }
+    } catch (error) {
+      const statusCode = error?.response?.status || error?.response?.data?.statusCode;
+
+      if (statusCode === 404) {
+        setAllNotes([]);
+        return;
+      }
+
+      setAllNotes([]);
+    } finally {
+      setLoading(false);
+    }
 
   }
 
@@ -152,81 +158,71 @@ export default function Notes() {
 
   return <>
 
-    {allNotes.length ?
-      loading ? <div className='loading'>
-        <BeatLoader
-          color='#0F0E17'
-          size={30}
-        />
-      </div> : <section className={`${style.notesSection}`}>
-        <h2 className='pb-3'>Your Notes</h2>
-        <div className="row gy-3">
-          <div className="col-md-2" onClick={() => { setNoteColor("blueNote"); setIconColor("blue");  }}>
-            <div className={`${style.firstColor}`}></div>
-          </div>
-          <div className="col-md-2" onClick={() => { setNoteColor("violetNote"); setIconColor("violet");  }}>
-            <div className={`${style.secondColor}`}></div>
-          </div>
-          <div className="col-md-2" onClick={() => { setNoteColor("orangeNote"); setIconColor("orange"); }}>
-            <div className={`${style.thirdColor}`}></div>
-          </div>
-          <div className="col-md-2" onClick={() => { setNoteColor("pinkNote"); setIconColor("pink");  }}>
-            <div className={`${style.fourthColor}`}></div>
-          </div>
-          <div className="col-md-2" onClick={() => { setNoteColor("blackNote"); setIconColor("black");  }}>
-            <div className={`${style.fifthColor}`}></div>
-          </div>
-          <div className="col-md-2" onClick={() => { setNoteColor("greenNote"); setIconColor("green");  }}>
-            <div className={`${style.sixthColor}`}></div>
-          </div>
+    {loading ? <div className='loading'>
+      <BeatLoader
+        color='#0F0E17'
+        size={30}
+      />
+    </div> : allNotes.length ? <section className={`${style.notesSection}`}>
+      <h2 className='pb-3'>Your Notes</h2>
+      <div className="row gy-3">
+        <div className="col-md-2" onClick={() => { setNoteColor("blueNote"); setIconColor("blue"); }}>
+          <div className={`${style.firstColor}`}></div>
         </div>
+        <div className="col-md-2" onClick={() => { setNoteColor("violetNote"); setIconColor("violet"); }}>
+          <div className={`${style.secondColor}`}></div>
+        </div>
+        <div className="col-md-2" onClick={() => { setNoteColor("orangeNote"); setIconColor("orange"); }}>
+          <div className={`${style.thirdColor}`}></div>
+        </div>
+        <div className="col-md-2" onClick={() => { setNoteColor("pinkNote"); setIconColor("pink"); }}>
+          <div className={`${style.fourthColor}`}></div>
+        </div>
+        <div className="col-md-2" onClick={() => { setNoteColor("blackNote"); setIconColor("black"); }}>
+          <div className={`${style.fifthColor}`}></div>
+        </div>
+        <div className="col-md-2" onClick={() => { setNoteColor("greenNote"); setIconColor("green"); }}>
+          <div className={`${style.sixthColor}`}></div>
+        </div>
+      </div>
 
-        {/* <div className={`${style.wrapper} nav-search`}>
-          <input type="text" placeholder='Search' className={`${style.input}`} />
-          <span className={`${style.icon}`}><i className='fas fa-magnifying-glass'></i></span>
-        </div> */}
+      <div className="row pt-5 gy-4">
+        {allNotes.map(note => (
+          <div key={note._id} className={`col-md-4 col-sm-6`}>
+            <div className={`${style.note} ${noteColor} shadow p-4 rounded-2 position-relative`}>
+              <h2>{note.title}</h2>
 
-        <div className="row pt-5 gy-4">
-          {allNotes.map(note => (
-            <div key={note._id} className={`col-md-4 col-sm-6`}>
-              <div className={`${style.note} ${noteColor} shadow p-4 rounded-2 position-relative`}>
-                <h2>{note.title}</h2>
+              <p className="text-muted">
+                <span className={`${iconColor}`}><i className="fas fa-clock pe-2"></i></span>
+                {note.updateTime?.split(",")[1]}
+              </p>
 
-                <p className="text-muted">
-                  <span className={`${iconColor}`}><i className="fas fa-clock pe-2"></i></span>
-                  {note.updateTime?.split(",")[1]}
-                </p>
+              <p className="text-secondary">{note.content}</p>
 
-                <p className="text-secondary">{note.content}</p>
-
-                <div className={`${style.date}`}>
-                  <p><span className={`${iconColor}`}><i className="fas fa-calendar pe-2"></i></span>{note.updateTime?.split(",")[0]}</p>
-                </div>
-
-                <span className="position-absolute top-0 end-0 p-2 options-icon cursor" onClick={() => handleMenuToggle(note._id)} ><i className="fas fa-ellipsis"></i></span>
-
-                <div className={`${style.shortcutMenu} shortcut-menu position-absolute bg-white shadow rounded p-2 ${activeMenuId === note._id ? '' : 'd-none'}`}>
-                  <button className="btn btn-sm btn-outline-warning d-block mb-1 w-100" onClick={() => getSpecificNote(note._id, note.title, note.content)}>Edit</button>
-                  <button onClick={() => deleteNote(note._id)} className="btn btn-sm btn-outline-danger d-block w-100">Delete</button>
-                </div>
-
+              <div className={`${style.date}`}>
+                <p><span className={`${iconColor}`}><i className="fas fa-calendar pe-2"></i></span>{note.updateTime?.split(",")[0]}</p>
               </div>
-            </div>
-          ))}
-        </div>
-      </section> : <>
-        <section className={`${style.notesSection}`}>
-          <h2>Your Notes</h2>
-          {/* <div className={`${style.wrapper} nav-search`}>
-            <input type="text" placeholder='Search' className={`${style.input}`} />
-            <span className={`${style.icon}`}><i className='fas fa-magnifying-glass'></i></span>
-          </div> */}
-        </section>
 
-        <div className='noNotesMsg mt-4 bg-white p-4 rounded-4 text-center font-monospace'>
-          <h2 className='fourthFont'>No notes</h2>
-        </div>
-      </>
+              <span className="position-absolute top-0 end-0 p-2 options-icon cursor" onClick={() => handleMenuToggle(note._id)} ><i className="fas fa-ellipsis"></i></span>
+
+              <div className={`${style.shortcutMenu} shortcut-menu position-absolute bg-white shadow rounded p-2 ${activeMenuId === note._id ? '' : 'd-none'}`}>
+                <button className="btn btn-sm btn-outline-warning d-block mb-1 w-100" onClick={() => getSpecificNote(note._id, note.title, note.content)}>Edit</button>
+                <button onClick={() => deleteNote(note._id)} className="btn btn-sm btn-outline-danger d-block w-100">Delete</button>
+              </div>
+
+            </div>
+          </div>
+        ))}
+      </div>
+    </section> : <>
+      <section className={`${style.notesSection}`}>
+        <h2>Your Notes</h2>
+      </section>
+
+      <div className='noNotesMsg mt-4 bg-white p-4 rounded-4 text-center font-monospace'>
+        <h2 className='fourthFont'>No notes</h2>
+      </div>
+    </>
     }
 
     {/* Editing form part */}
