@@ -1,10 +1,12 @@
 /* Notes Section Global Styling */
 
 .notesSection {
-  background-color: #FFFFFF;
+  background-color: var(--surface);
   padding: 25px 30px;
   border-radius: 10px;
   font-family: "secondFont";
+  box-shadow: var(--shadow);
+  color: var(--text-primary);
 }
 
 .notesSection h2 {
@@ -18,14 +20,15 @@
   justify-content: space-between;
   position: relative;
   align-items: center;
-  background-color: #f5f7ff;
+  background-color: var(--surface-2);
   padding: 0.5rem 0.75rem;
   border-radius: 10px;
   transition: box-shadow 0.2s ease;
+  border: 1px solid var(--border-color);
 }
 
 .wrapper:focus-within {
-  box-shadow: 0 0 0 2px #a3bffa;
+  box-shadow: 0 0 0 2px rgba(143, 177, 255, 0.35);
 }
 
 .input {
@@ -33,23 +36,23 @@
   outline: none;
   background: transparent;
   font-size: 1rem;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .input:focus {
-  color: #000;
+  color: var(--text-primary);
 }
 
 .input::placeholder {
   position: absolute;
   top: 5px;
-  color: #999;
+  color: var(--text-secondary);
   transition: color 0.2s ease;
 }
 
 .icon {
   cursor: pointer;
-  color: #666;
+  color: var(--text-secondary);
   padding-right: 10px;
 }
 
@@ -58,6 +61,9 @@
 .note {
   min-height: 250px;
   position: relative;
+  background-color: var(--surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow);
 }
 
 .date {
@@ -70,6 +76,7 @@
   top: 40px;
   right: 10px;
   z-index: 999;
+  background-color: var(--surface);
 }
 
 /* Edit form */
@@ -80,7 +87,7 @@
   right: 0;
   bottom: 0;
   left: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: var(--overlay);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -88,91 +95,253 @@
 
 .editForm {
   z-index: 9999;
-  width: 25%;
-  min-height: 40vh;
-  background-color: #fff;
-  border-radius: 15px;
+  width: min(42rem, 92vw);
+  min-height: auto;
+  background-color: var(--surface);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem;
+}
+
+.editInput {
+  background-color: var(--surface-2);
+  color: var(--text-primary);
+}
+
+.editInput:focus {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem rgba(143, 177, 255, 0.15);
+}
+
+.editHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.editKicker {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.editTitle {
+  margin: 0.25rem 0 0;
+  font-family: "secondFont";
+  font-size: 1.5rem;
+}
+
+.editBody {
+  display: grid;
+  gap: 1rem;
+}
+
+.editFieldLabel {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.editActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.editCancel,
+.editSave {
+  min-width: 110px;
+  border-radius: 12px;
+  padding: 0.7rem 1rem;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.editCancel:hover,
+.editSave:hover {
+  transform: translateY(-1px);
 }
 
 
 /* Colors choices*/
 
-.firstColor {
-  background-color: #87BAF5;
+.colorChoices {
+  margin-top: 0.25rem;
+}
+
+.colorChoice {
   width: 100%;
-  height: 20px;
-  border-radius: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.colorChoice:hover .firstColor,
+.colorChoice:hover .secondColor,
+.colorChoice:hover .thirdColor,
+.colorChoice:hover .fourthColor,
+.colorChoice:hover .fifthColor,
+.colorChoice:hover .sixthColor {
+  transform: scale(1.08);
+}
+
+.colorChoiceActive .firstColor,
+.colorChoiceActive .secondColor,
+.colorChoiceActive .thirdColor,
+.colorChoiceActive .fourthColor,
+.colorChoiceActive .fifthColor,
+.colorChoiceActive .sixthColor {
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent);
+}
+
+.colorChoiceLabel {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.firstColor {
+  background-color: var(--note-blue);
+  width: 100%;
+  height: 22px;
+  border-radius: 999px;
   transition: all 0.3s;
   cursor: pointer;
+  border: 1px solid var(--border-color);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .firstColor:hover {
-  transform: scale(1.15, 1.15);
+  transform: scale(1.08);
+  box-shadow: 0 0 0 4px var(--note-blue-soft);
 }
 
 .secondColor {
-  background-color: #AA87F5;
+  background-color: var(--note-violet);
   width: 100%;
-  height: 20px;
-  border-radius: 25px;
+  height: 22px;
+  border-radius: 999px;
   transition: all 0.3s;
   cursor: pointer;
+  border: 1px solid var(--border-color);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .secondColor:hover {
-  transform: scale(1.15, 1.15);
+  transform: scale(1.08);
+  box-shadow: 0 0 0 4px var(--note-violet-soft);
 }
 
 .thirdColor {
-  background-color: #EE8549;
+  background-color: var(--note-orange);
   width: 100%;
-  height: 20px;
-  border-radius: 25px;
+  height: 22px;
+  border-radius: 999px;
   transition: all 0.3s;
   cursor: pointer;
+  border: 1px solid var(--border-color);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .thirdColor:hover {
-  transform: scale(1.15, 1.15);
+  transform: scale(1.08);
+  box-shadow: 0 0 0 4px var(--note-orange-soft);
 }
 
 .fourthColor {
-  background-color: #E871AB;
+  background-color: var(--note-pink);
   width: 100%;
-  height: 20px;
-  border-radius: 25px;
+  height: 22px;
+  border-radius: 999px;
   transition: all 0.3s;
   cursor: pointer;
+  border: 1px solid var(--border-color);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .fourthColor:hover {
-  transform: scale(1.15, 1.15);
+  transform: scale(1.08);
+  box-shadow: 0 0 0 4px var(--note-pink-soft);
 }
 
 .fifthColor {
-  background-color: #1F1C2F;
+  background-color: var(--note-black);
   width: 100%;
-  height: 20px;
-  border-radius: 25px;
+  height: 22px;
+  border-radius: 999px;
   transition: all 0.3s;
   cursor: pointer;
+  border: 1px solid var(--border-color);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
 .fifthColor:hover {
-  transform: scale(1.15, 1.15);
+  transform: scale(1.08);
+  box-shadow: 0 0 0 4px var(--note-black-soft);
 }
 
 .sixthColor {
-  background-color: #8AC3A3;
+  background-color: var(--note-green);
   width: 100%;
-  height: 20px;
-  border-radius: 25px;
+  height: 22px;
+  border-radius: 999px;
   transition: all 0.3s;
   cursor: pointer;
+  border: 1px solid var(--border-color);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .sixthColor:hover {
-  transform: scale(1.15, 1.15);
+  transform: scale(1.08);
+  box-shadow: 0 0 0 4px var(--note-green-soft);
+}
+
+.searchWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: min(100%, 320px);
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-color);
+}
+
+.searchInput {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.searchInput::placeholder {
+  color: var(--text-secondary);
+}
+
+.searchIcon {
+  color: var(--text-secondary);
+}
+
+.emptyState {
+  background: var(--surface-2);
+  color: var(--text-primary);
 }
 
 
@@ -181,6 +350,19 @@
 
 @media screen and (max-width: 600px) {
   .editForm {
-    width: 75%;
+    width: min(92vw, 42rem);
+  }
+
+  .editHeader {
+    flex-direction: column;
+  }
+
+  .editActions {
+    flex-direction: column-reverse;
+  }
+
+  .editCancel,
+  .editSave {
+    width: 100%;
   }
 }

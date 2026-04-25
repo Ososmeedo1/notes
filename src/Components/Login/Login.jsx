@@ -12,7 +12,7 @@ import axios from 'axios';
 export default function Login() {
   const [loading, setLoading] = useState(false);
   const [apiError, setApiError] = useState(null);
-  const { setUserToken } = useContext(UserContext);
+  const { setUserToken, theme, toggleTheme } = useContext(UserContext);
   const quickLoginCredentials = {
     email: 'admin1@gmail.com',
     password: 'Admin@123'
@@ -74,11 +74,17 @@ export default function Login() {
 
     <section className='vh-100 d-flex justify-content-center align-items-center'>
 
-      <div className={`${style.registerForm} bg-white p-3 text-center rounded-3`}>
+      <div className={`${style.registerForm} p-3 text-center rounded-3`}>
 
-        <header className='d-flex align-items-center'>
-          <Lottie className={`${style.logo}`} animationData={noteIcon} />
-          <h2 className={`${style.title}`}>Notes</h2>
+        <header className='d-flex align-items-center justify-content-between gap-3'>
+          <div className='d-flex align-items-center'>
+            <Lottie className={`${style.logo}`} animationData={noteIcon} />
+            <h2 className={`${style.title}`}>Notes</h2>
+          </div>
+          <button type='button' className={`${style.themeToggle}`} onClick={toggleTheme}>
+            <i className={`fa-solid ${theme === 'dark' ? 'fa-sun' : 'fa-moon'} me-2`}></i>
+            {theme === 'dark' ? 'Light' : 'Dark'} mode
+          </button>
         </header>
 
         <h2>Login</h2>
@@ -104,11 +110,11 @@ export default function Login() {
 
           <div className="submitBtn text-center mt-4 text-center">
             {loading ? <BarLoader
-              color='#fff'
+              color='var(--accent-contrast)'
               size={30}
               cssOverride={
                 {
-                  "backgroundColor": "#000",
+                  "backgroundColor": "var(--accent)",
                   "width": "50%",
                   "margin": "auto"
                 }

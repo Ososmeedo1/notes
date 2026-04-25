@@ -1,10 +1,70 @@
 /* Global */
 
+:root {
+  color-scheme: light;
+  --page-bg: #edf0f7;
+  --surface: #ffffff;
+  --surface-2: #f3f6fd;
+  --surface-hover: #e9eef9;
+  --text-primary: #0f0e17;
+  --text-secondary: #5f697d;
+  --border-color: #d7dce8;
+  --accent: #1f1c2f;
+  --accent-strong: #07060e;
+  --accent-contrast: #ffffff;
+  --overlay: rgba(255, 255, 255, 0.72);
+  --shadow: 0 18px 45px rgba(15, 14, 23, 0.08);
+  --note-blue: #87baf5;
+  --note-violet: #aa87f5;
+  --note-orange: #ee8549;
+  --note-pink: #e871ab;
+  --note-slate: #4f5d7a;
+  --note-green: #8ac3a3;
+  --note-blue-soft: rgba(135, 186, 245, 0.18);
+  --note-violet-soft: rgba(170, 135, 245, 0.18);
+  --note-orange-soft: rgba(238, 133, 73, 0.18);
+  --note-pink-soft: rgba(232, 113, 171, 0.18);
+  --note-black-soft: rgba(31, 28, 47, 0.12);
+  --note-green-soft: rgba(138, 195, 163, 0.18);
+}
 
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page-bg: #0b1020;
+  --surface: #12192b;
+  --surface-2: #18233a;
+  --surface-hover: #20304f;
+  --text-primary: #e8edf9;
+  --text-secondary: #a2afc8;
+  --border-color: #27314d;
+  --accent: #8fb1ff;
+  --accent-strong: #b6c9ff;
+  --accent-contrast: #0b1020;
+  --overlay: rgba(8, 11, 19, 0.78);
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.38);
+  --note-blue: #6ea8ff;
+  --note-violet: #b19cff;
+  --note-orange: #ff9f66;
+  --note-pink: #f18ab9;
+  --note-slate: #7f8fb8;
+  --note-green: #9bd6b0;
+  --note-blue-soft: rgba(110, 168, 255, 0.2);
+  --note-violet-soft: rgba(177, 156, 255, 0.2);
+  --note-orange-soft: rgba(255, 159, 102, 0.2);
+  --note-pink-soft: rgba(241, 138, 185, 0.2);
+  --note-black-soft: rgba(211, 215, 228, 0.12);
+  --note-green-soft: rgba(155, 214, 176, 0.2);
+}
 
 body {
-  background-color: #EDF0F7;
+  background-color: var(--page-bg);
+  color: var(--text-primary);
   overflow-x: hidden;
+}
+
+.text-secondary,
+.text-muted {
+  color: var(--text-secondary) !important;
 }
 
 /* Colors */
@@ -24,7 +84,7 @@ body {
 }
 
 .violetNote:hover {
-  background-color:rgba(170, 135, 245, 0.3);
+  background-color: rgba(170, 135, 245, 0.3);
 }
 
 .orangeNote {
@@ -46,12 +106,12 @@ body {
 }
 
 .blackNote {
-  border-bottom: 4px solid #1F1C2F;
+  border-bottom: 4px solid var(--note-slate);
   transition: all 0.3s;
 }
 
 .blackNote:hover {
-  background-color: rgba(31, 28, 47, 0.3);
+  background-color: rgba(127, 143, 184, 0.22);
 }
 
 .greenNote {
@@ -80,7 +140,7 @@ body {
 }
 
 .black {
-  color: #1F1C2F;
+  color: var(--note-slate);
 }
 
 .green {
@@ -96,7 +156,7 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(255, 255, 255, 0.7);
+  background-color: var(--overlay);
   display: flex;
   justify-content: center;
   align-items: center;

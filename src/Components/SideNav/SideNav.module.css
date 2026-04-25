@@ -1,10 +1,12 @@
 /* Global Nav */
 
 .nav {
-  background-color: #fff;
+  background-color: var(--surface);
   padding: 20px;
   border-radius: 10px;
   font-family: "fourthFont";
+  color: var(--text-primary);
+  box-shadow: var(--shadow);
 }
 
 /* Nav-title */
@@ -15,8 +17,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #1F1C2F;
-  color: #FFFFFF;
+  background-color: var(--accent);
+  color: var(--accent-contrast);
   border-radius: 50%;
 }
 
@@ -25,12 +27,20 @@
 .navItem {
   transition: all 0.3s;
   border-radius: 15px;
-  margin: 5px 0;
+  margin: 0;
   font-family: 'fourthFont';
 }
 
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+}
+
 .navItem:hover {
-  background-color: rgba(0, 0, 0,0.2);
+  background-color: var(--surface-hover);
 }
 
 /* Nav Search */
@@ -74,18 +84,17 @@
 /* Adding Notes button */
 
 .addingNotesBtn {
-  margin-top: 20px;
   display: flex;
   align-items: center;
   padding: 5px 10px;
-  background-color: #1F1C2F;
-  color: #fff;
+  background-color: var(--accent);
+  color: var(--accent-contrast);
   border-radius: 10px;
   transition: all 0.3s;
 }
 
 .addingNotesBtn:hover {
-  background-color: #07060E;
+  background-color: var(--accent-strong);
 }
 
 .addingNotesBtn span {
@@ -106,7 +115,7 @@
 
 
 .notes {
-  color: #000 !important;
+  color: var(--text-primary) !important;
   font-family: 'secondFont';
   transition: all 0.3s;
 }
@@ -115,3 +124,35 @@
   width: 45px;
 }
 
+.themeToggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text-primary);
+  font-family: 'secondFont';
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.themeToggle:hover {
+  transform: translateY(-1px);
+  background: var(--surface-hover);
+}
+
+.themeToggle span:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+}
+
+.yourNotes {
+  color: var(--text-primary);
+  display: block;
+  padding: 0.75rem 1rem;
+}

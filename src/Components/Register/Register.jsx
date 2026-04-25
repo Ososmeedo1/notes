@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import style from './Register.module.css'
 import noteIcon from './../../assets/animatedIcons/noteIcon.json'
 import Lottie from 'lottie-react'
@@ -7,11 +7,13 @@ import { Link, useNavigate } from 'react-router-dom'
 import { number, object, string } from 'yup'
 import axios from 'axios'
 import { BarLoader } from 'react-spinners'
+import { UserContext } from '../../context/UserContext.jsx'
 
 export default function Register() {
 
   const [loading, setLoading] = useState(false);
   const [apiError, setApiError] = useState(null);
+  const { theme, toggleTheme } = useContext(UserContext);
 
   const navigate = useNavigate();
 
@@ -61,10 +63,16 @@ export default function Register() {
 
 
     <section className='vh-100 d-flex justify-content-center align-items-center'>
-      <div className={`${style.registerForm} bg-white p-3 text-center rounded-3`}>
-        <header className='d-flex align-items-center'>
-          <Lottie className={`${style.logo}`} animationData={noteIcon} />
-          <h2 className={`${style.title}`}>Notes</h2>
+      <div className={`${style.registerForm} p-3 text-center rounded-3`}>
+        <header className='d-flex align-items-center justify-content-between gap-3'>
+          <div className='d-flex align-items-center'>
+            <Lottie className={`${style.logo}`} animationData={noteIcon} />
+            <h2 className={`${style.title}`}>Notes</h2>
+          </div>
+          <button type='button' className={`${style.themeToggle}`} onClick={toggleTheme}>
+            <i className={`fa-solid ${theme === 'dark' ? 'fa-sun' : 'fa-moon'} me-2`}></i>
+            {theme === 'dark' ? 'Light' : 'Dark'} mode
+          </button>
         </header>
         <h2>Register</h2>
         <p className='text-secondary'>Create an account</p>
@@ -115,11 +123,11 @@ export default function Register() {
 
           <div className="submitBtn text-center mt-4 text-center">
             {loading ? <BarLoader
-              color='#fff'
+              color='var(--accent-contrast)'
               size={30}
               cssOverride={
                 {
-                  "backgroundColor": "#000",
+                  "backgroundColor": "var(--accent)",
                   "width": "50%",
                   "margin": "auto"
                 }
